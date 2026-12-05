@@ -875,9 +875,10 @@
         <div class="info-tooltip" id="infoTooltip">
           Your details are used only to send you floor plans, unit availability, and the 10-year direct developer payment plan.
         </div>
-        <p class="form-subtitle">Get floor plans, price list &amp; instant viewing slots on WhatsApp.</p>
+        <p class="form-subtitle">Request floor plans, the price list and available viewing times from VOE Properties.</p>
 
-        <form id="leadForm" novalidate>
+        <form id="leadForm">
+          <input type="text" name="company" hidden tabindex="-1" autocomplete="off" />
           <span class="unit-label">Select Bedroom Type</span>
           <div class="unit-pills" role="radiogroup" aria-label="Unit Type">
             <button type="button" class="unit-pill active" data-unit="1 Bedroom">1 BR</button>
@@ -888,7 +889,7 @@
 
           <div class="field-group">
             <label for="fullName">Full name</label>
-            <input type="text" id="fullName" name="fullName" class="meta-input" placeholder="Enter your answer." required autocomplete="name" />
+            <input type="text" id="fullName" name="fullName" maxlength="120" class="meta-input" placeholder="Enter your answer." required autocomplete="name" />
           </div>
 
           <div class="field-group">
@@ -901,13 +902,14 @@
 
           <div class="field-group">
             <label for="email">Email (Optional)</label>
-            <input type="email" id="email" name="email" class="meta-input" placeholder="Enter your answer." autocomplete="email" />
+            <input type="email" id="email" name="email" maxlength="254" class="meta-input" placeholder="Enter your answer." autocomplete="email" />
           </div>
 
           <button type="submit" class="btn-meta-primary" id="submitBtn">
             Get Floor Plans &amp; Price List
           </button>
 
+          <p id="formStatus" role="status" aria-live="polite"></p>
           <p class="privacy-note">
             🔒 Direct Developer Offer • 0% Commission • Enquire on WhatsApp
           </p>
@@ -1101,8 +1103,8 @@
     <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-card">
         <div class="modal-check">✓</div>
-        <h3 id="modalTitle">Your WhatsApp request is ready</h3>
-        <p>Open WhatsApp and tap Send to request the floor plans, price list and payment breakdown from VOE Properties.</p>
+        <h3 id="modalTitle">Your enquiry has been received</h3>
+        <p>VOE Properties will contact you with the floor plans and price list. You can also message us on WhatsApp.</p>
         <a href="#" id="modalWaLink" class="btn-modal-wa" target="_blank" rel="noopener">
           Continue to WhatsApp
         </a>
@@ -1179,28 +1181,69 @@
     }
     document.getElementById("stickyWaBtn").href = buildWaUrl();
 
-    // Prepare the enquiry for the visitor to send in WhatsApp.
+    const receiver = "https://script.google.com/macros/s/AKfycbzaY0q16rUDiazX4ZQgyicdU015JJ9iGXQ5MHuCQ0tRD8QLmegjKSB7Ah-_yvDXWpIFHQ/exec";
     const leadForm = document.getElementById("leadForm");
     const successModal = document.getElementById("successModal");
     const modalWaLink = document.getElementById("modalWaLink");
     const closeModalBtn = document.getElementById("closeModalBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const status = document.getElementById("formStatus");
+    let previousDetails;
+    let submissionId;
 
-    leadForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const fullName = document.getElementById("fullName").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const unit = unitInput.value;
+    function internationalPhone(value) {
+      const raw = value.trim().replace(/[\s()-]/g, "");
+      if (raw.startsWith("+")) return raw;
+      if (raw.startsWith("00")) return "+" + raw.slice(2);
+      if (raw.startsWith("971")) return "+" + raw;
+      return "+971" + raw.replace(/^0/, "");
+    }
 
-      if (!fullName || !phone) {
-        alert("Please enter your full name and phone number.");
+    leadForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitBtn.disabled) return;
+      const name = leadForm.elements.fullName.value.trim();
+      const phone = internationalPhone(leadForm.elements.phone.value);
+      const email = leadForm.elements.email.value.trim();
+      const unit = unitInput.value.replace(" Bedroom", " BR");
+      if (name.length < 2 || !/^\+[1-9]\d{7,14}$/.test(phone)) {
+        status.textContent = "Please enter your full name and a valid phone number.";
         return;
       }
-
-      const waMsg = `Hi, my name is ${fullName}. I'm interested in a ${unit} (${CONFIG.PROJECT_NAME}). Phone: +971 ${phone}${email ? ", Email: " + email : ""}. Please share floor plans & availability.`;
-      modalWaLink.href = buildWaUrl(waMsg);
-
-      successModal.classList.add("open");
+      if (!leadForm.reportValidity()) return;
+      const details = JSON.stringify([name, phone, email, unit]);
+      if (details !== previousDetails) {
+        previousDetails = details;
+        submissionId = crypto.randomUUID();
+      }
+      const buttonLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      status.textContent = "";
+      try {
+        const start = await fetch(receiver + "?request=" + crypto.randomUUID(), {
+          credentials: "omit", signal: AbortSignal.timeout(30000)
+        });
+        if (!start.ok) throw new Error("Could not start the enquiry");
+        const challenge = await start.json();
+        if (challenge.channel !== "liwan-website" || !challenge.nonce) throw new Error("Invalid response");
+        const response = await fetch(receiver, {
+          method: "POST", credentials: "omit", signal: AbortSignal.timeout(45000),
+          headers: {"Content-Type": "text/plain;charset=UTF-8"},
+          body: JSON.stringify({channel: "liwan-website", id: submissionId, nonce: challenge.nonce,
+            name, phone, email, unit, company: leadForm.elements.company.value})
+        });
+        if (!response.ok || (await response.json()).saved !== true) throw new Error("Enquiry unconfirmed");
+        modalWaLink.href = buildWaUrl("Hi, my name is " + name + ". I requested the floor plans for a " +
+          unit + " apartment at Liwan Garden Living. Please share the price list and availability.");
+        successModal.classList.add("open");
+        closeModalBtn.focus();
+      } catch (error) {
+        status.textContent = "We couldn’t confirm your enquiry. Please try again or contact us on WhatsApp.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = buttonLabel;
+      }
     });
 
     closeModalBtn.addEventListener("click", () => successModal.classList.remove("open"));
