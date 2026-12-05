@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dubai Residences | Brand New 1, 2 &amp; 3 BR Ready to Move In</title>
+  <meta name="description" content="Brand New 1, 2 &amp; 3 BR Ready to Move in Dubai. Pay AED 480,000 now and move in with a 10-Year Interest-Free Installment Plan. No Bank Loan. Direct to Developer." />
+  <meta property="og:title" content="Move In Today With 10 Years Payment Plan — Brand New 1, 2 &amp; 3 BR in Dubai" />
+  <meta property="og:description" content="Pay AED 480,000 now and move in. 60% over 10 Years | 0% Interest | No Bank Loan | Direct to Developer." />
+  <meta property="og:image" content="https://voeproperties.com/ready-property-dubai/images/hero-building.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231877F2'/%3E%3Cpath d='M16 44V26l16-11 16 11v18H36V34h-8v10H16z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg-canvas: #F0F2F5;
+      --bg-card: #FFFFFF;
+      --meta-blue: #1877F2;
+      --meta-blue-hover: #166FE5;
+      --meta-blue-soft: #E7F3FF;
+      --wa-green: #25D366;
+      --text-primary: #1C1E21;
+      --text-secondary: #65676B;
+      --text-muted: #8A8D91;
+      --border-light: #E4E6EB;
+      --border-input: #CED0D4;
+      --radius-card: 16px;
+      --radius-btn: 10px;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+      --shadow-floating: 0 8px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.45;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg-canvas);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ===== HERO BUILDING BANNER (META / IG INSTANT FORM STYLE) ===== */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      background: #1C1E21;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 16, 24, 0.62) 0%, rgba(12, 16, 24, 0.48) 50%, rgba(12, 16, 24, 0.72) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .top-bar-overlay {
+      position: relative;
+      z-index: 3;
+      padding: 12px 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 5px 11px 5px 7px;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .verified-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--meta-blue);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    .verified-check {
+      width: 15px;
+      height: 15px;
+      fill: var(--meta-blue);
+      flex-shrink: 0;
+    }
+
+    .ready-chip {
+      background: rgba(24, 119, 242, 0.95);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(24, 119, 242, 0.35);
+    }
+
+    .hero-center-copy {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 18px 62px;
+    }
+
+    .hero-banner-title {
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.2px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .hero-banner-subpill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* ===== FLOATING INSTANT FORM CARD ===== */
+    .content-wrap {
+      padding: 0 14px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .floating-form-card {
+      margin-top: -44px;
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-floating);
+      padding: 20px 18px 20px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    /* EXACT HERO COPY BLOCKS */
+    .offer-headline-block {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .headline-primary {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-primary);
+      letter-spacing: -0.2px;
+      margin-bottom: 10px;
+    }
+
+    .headline-offer {
+      background: var(--meta-blue-soft);
+      border-left: 4px solid var(--meta-blue);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .headline-offer .highlight-line {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--meta-blue);
+      margin-bottom: 2px;
+    }
+
+    .headline-offer .sub-line {
+      display: block;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* FORM HEADER (META STYLE) */
+    .form-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .form-title-row h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .info-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: var(--text-secondary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-tooltip {
+      display: none;
+      background: #1C1E21;
+      color: #fff;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .info-tooltip.show {
+      display: block;
+    }
+
+    .form-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* UNIT TYPE PILLS (INSTAGRAM STYLE) */
+    .unit-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .unit-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .unit-pill {
+      border: 1.5px solid var(--border-light);
+      background: #F7F8FA;
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .unit-pill.active {
+      border-color: var(--meta-blue);
+      background: var(--meta-blue-soft);
+      color: var(--meta-blue);
+    }
+
+    /* META UNDERLINE INPUTS */
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .meta-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px solid var(--border-input);
+      background: transparent;
+      padding: 8px 2px;
+      font-size: 16px;
+      color: var(--text-primary);
+      outline: none;
+      border-radius: 0;
+      transition: border-color 0.2s ease;
+    }
+
+    .meta-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .meta-input:focus {
+      border-bottom-color: var(--meta-blue);
+    }
+
+    .phone-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--border-input);
+      transition: border-color 0.2s ease;
+    }
+
+    .phone-row:focus-within {
+      border-bottom-color: var(--meta-blue);
+    }
+
+    .country-prefix {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 8px 4px 8px 0;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .phone-row .meta-input {
+      border-bottom: none;
+      flex: 1;
+    }
+
+    /* META PRIMARY CTA BUTTON */
+    .btn-meta-primary {
+      width: 100%;
+      border: none;
+      background: var(--meta-blue);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease;
+      margin-top: 4px;
+    }
+
+    .btn-meta-primary:hover {
+      background: var(--meta-blue-hover);
+    }
+
+    .btn-meta-primary:active {
+      transform: scale(0.99);
+    }
+
+    .privacy-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 11px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* ===== SECTION CARDS ===== */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+      margin-top: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .section-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--meta-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    /* 2x2 HIGHLIGHTS GRID */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .highlight-box {
+      background: #F7F8FA;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 13px 12px;
+    }
+
+    .highlight-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--meta-blue);
+      margin-bottom: 2px;
+    }
+
+    .highlight-lbl {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .highlight-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* 10-YEAR PAYMENT CALCULATOR */
+    .calc-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .calc-tab {
+      border: 1.5px solid var(--border-light);
+      background: #F7F8FA;
+      color: var(--text-primary);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .calc-tab.active {
+      background: var(--meta-blue);
+      border-color: var(--meta-blue);
+      color: #fff;
+    }
+
+    .calc-slider-row {
+      margin-bottom: 14px;
+    }
+
+    .calc-slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .calc-slider-header span {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .calc-slider-header strong {
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--meta-blue);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .calc-results {
+      background: #F7F8FA;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+    }
+
+    .calc-row span {
+      color: var(--text-secondary);
+    }
+
+    .calc-row strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .calc-row.featured {
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-input);
+    }
+
+    .calc-row.featured strong {
+      color: var(--meta-blue);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    /* CONNECTIVITY LIST */
+    .connect-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .connect-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #F7F8FA;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+    }
+
+    .connect-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .connect-time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--meta-blue);
+      background: var(--meta-blue-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* GOOGLE REVIEWS MARQUEE */
+    .reviews-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #F7F8FA;
+      border: 1px solid var(--border-light);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .stars {
+      color: #F59E0B;
+      letter-spacing: 1px;
+    }
+
+    .marquee-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      animation: scrollReviews 24s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollReviews {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .review-card {
+      width: 260px;
+      flex-shrink: 0;
+      background: #F7F8FA;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--meta-blue);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .reviewer-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .review-text {
+      font-size: 12.8px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    /* FOOTER */
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding: 18px 16px 10px;
+    }
+
+    /* STICKY BOTTOM BAR */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-light);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-sticky-wa {
+      background: var(--wa-green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-btn);
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-sticky-form {
+      background: var(--meta-blue);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-btn);
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* WHATSAPP REDIRECT MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-check {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--meta-blue-soft);
+      color: var(--meta-blue);
+      font-size: 28px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .btn-modal-wa {
+      width: 100%;
+      background: var(--wa-green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
+    .btn-modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HERO BUILDING BANNER -->
+    <header class="hero-banner">
+      <img src="/ready-property-dubai/images/hero-building.jpg" alt="Ready to Move Apartments in Dubai" />
+      <div class="top-bar-overlay">
+        <div class="verified-pill">
+          <span class="verified-dot">DXB</span>
+          <span>Dubai Residences</span>
+          <svg class="verified-check" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l2.4 2.4 3.4-.3.9 3.3 2.9 1.8-1.1 3.2 1.1 3.2-2.9 1.8-.9 3.3-3.4-.3L12 22l-2.4-2.4-3.4.3-.9-3.3-2.9-1.8 1.1-3.2-1.1-3.2 2.9-1.8.9-3.3 3.4.3L12 2zm-1.2 13.2l5.3-5.3-1.4-1.4-3.9 3.9-1.8-1.8-1.4 1.4 3.2 3.2z"/>
+          </svg>
+        </div>
+        <span class="ready-chip">Ready Now</span>
+      </div>
+
+      <div class="hero-center-copy">
+        <div class="hero-banner-title">MOVE IN TODAY WITH<br />10 YEARS PAYMENT PLAN</div>
+        <span class="hero-banner-subpill">Dubai • 0% Interest • Direct to Developer</span>
+      </div>
+    </header>
+
+    <main class="content-wrap">
+      <!-- FLOATING META / IG INSTANT FORM CARD -->
+      <section class="floating-form-card" id="lead-form-section">
+        <div class="offer-headline-block">
+          <h1 class="headline-primary">
+            BRAND NEW 1, 2 &amp; 3 BR<br />
+            READY TO MOVE IN DUBAI
+          </h1>
+          <div class="headline-offer">
+            <span class="highlight-line">PAY 480,000 NOW AND MOVE IN</span>
+            <span class="sub-line">WITH 10 YEARS INTEREST FREE INSTALLMENT</span>
+            <span class="sub-line">NO BANK LOAN! DIRECT TO DEVELOPER</span>
+          </div>
+        </div>
+
+        <div class="form-title-row">
+          <h2>Contact information</h2>
+          <button type="button" class="info-btn" id="infoBtn" aria-label="Privacy info">i</button>
+        </div>
+        <div class="info-tooltip" id="infoTooltip">
+          Your details are used only to send you floor plans, unit availability, and the 10-year direct developer payment plan.
+        </div>
+        <p class="form-subtitle">Get floor plans, price list &amp; instant viewing slots on WhatsApp.</p>
+
+        <form id="leadForm" novalidate>
+          <span class="unit-label">Select Bedroom Type</span>
+          <div class="unit-pills" role="radiogroup" aria-label="Unit Type">
+            <button type="button" class="unit-pill active" data-unit="1 Bedroom">1 BR</button>
+            <button type="button" class="unit-pill" data-unit="2 Bedroom">2 BR</button>
+            <button type="button" class="unit-pill" data-unit="3 Bedroom">3 BR</button>
+          </div>
+          <input type="hidden" id="unitInput" name="unit" value="1 Bedroom" />
+
+          <div class="field-group">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" class="meta-input" placeholder="Enter your answer." required autocomplete="name" />
+          </div>
+
+          <div class="field-group">
+            <label for="phone">Phone number (WhatsApp)</label>
+            <div class="phone-row">
+              <span class="country-prefix">+971</span>
+              <input type="tel" id="phone" name="phone" class="meta-input" placeholder="50 123 4567" required autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="email">Email (Optional)</label>
+            <input type="email" id="email" name="email" class="meta-input" placeholder="Enter your answer." autocomplete="email" />
+          </div>
+
+          <button type="submit" class="btn-meta-primary" id="submitBtn">
+            Get Floor Plans &amp; Price List
+          </button>
+
+          <p class="privacy-note">
+            🔒 Direct Developer Offer • 0% Commission • Enquire on WhatsApp
+          </p>
+        </form>
+      </section>
+
+      <!-- OFFER HIGHLIGHTS (2x2 GRID) -->
+      <section class="card">
+        <div class="section-eyebrow">Key Offer Highlights</div>
+        <h3 class="section-title">Why Buyers Are Moving In Today</h3>
+        <div class="highlights-grid">
+          <div class="highlight-box">
+            <div class="highlight-val">AED 1.2M</div>
+            <div class="highlight-lbl">Starting Price</div>
+            <div class="highlight-sub">1, 2 &amp; 3 BR Ready Units</div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-val">40% Down</div>
+            <div class="highlight-lbl">Move In Today</div>
+            <div class="highlight-sub">From AED 480,000</div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-val">60% / 10 Yrs</div>
+            <div class="highlight-lbl">Post-Handover</div>
+            <div class="highlight-sub">From AED 6,000/mo</div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-val">0% Interest</div>
+            <div class="highlight-lbl">No Bank Loan</div>
+            <div class="highlight-sub">Direct to Developer</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10-YEAR 0% INTEREST CALCULATOR -->
+      <section class="card">
+        <div class="section-eyebrow">Interactive Payment Plan</div>
+        <h3 class="section-title">10-Year 0% Interest Calculator</h3>
+
+        <div class="calc-tabs">
+          <button type="button" class="calc-tab active" data-price="1200000">1 BR</button>
+          <button type="button" class="calc-tab" data-price="1650000">2 BR</button>
+          <button type="button" class="calc-tab" data-price="2150000">3 BR</button>
+        </div>
+
+        <div class="calc-slider-row">
+          <div class="calc-slider-header">
+            <span>Unit Price</span>
+            <strong id="calcPriceDisplay">AED 1,200,000</strong>
+          </div>
+          <input type="range" id="priceSlider" min="1200000" max="2800000" step="50000" value="1200000" />
+        </div>
+
+        <div class="calc-results">
+          <div class="calc-row">
+            <span>40% Down Payment (Move In)</span>
+            <strong id="calcDown">AED 480,000</strong>
+          </div>
+          <div class="calc-row">
+            <span>60% Balance (10 Years, 0% Interest)</span>
+            <strong id="calcBalance">AED 720,000</strong>
+          </div>
+          <div class="calc-row featured">
+            <span>Monthly Installment (120 Months)</span>
+            <strong id="calcMonthly">AED 6,000 / mo</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- DUBAI CONNECTIVITY -->
+      <section class="card">
+        <div class="section-eyebrow">Prime Location</div>
+        <h3 class="section-title">Connected Across Dubai</h3>
+        <div class="connect-list">
+          <div class="connect-item">
+            <span class="connect-name">Silicon Central Mall</span>
+            <span class="connect-time">5 mins</span>
+          </div>
+          <div class="connect-item">
+            <span class="connect-name">Global Village &amp; IMG Worlds</span>
+            <span class="connect-time">10 mins</span>
+          </div>
+          <div class="connect-item">
+            <span class="connect-name">Downtown Dubai &amp; Burj Khalifa</span>
+            <span class="connect-time">18 mins</span>
+          </div>
+          <div class="connect-item">
+            <span class="connect-name">Dubai International Airport (DXB)</span>
+            <span class="connect-time">20 mins</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VERIFIED BUYER REVIEWS MARQUEE -->
+      <section class="card">
+        <div class="reviews-header">
+          <div>
+            <div class="section-eyebrow">Buyer Feedback</div>
+            <h3 class="section-title" style="margin-bottom:0;">Verified Reviews</h3>
+          </div>
+          <div class="rating-badge">
+            <span class="stars">★★★★★</span>
+            <span>4.9</span>
+          </div>
+        </div>
+
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <div class="review-card">
+              <div class="review-top">
+                <div class="avatar">AR</div>
+                <div>
+                  <div class="reviewer-name">Ahmed R.</div>
+                  <div class="reviewer-meta">2 BR Buyer • Dubai</div>
+                </div>
+              </div>
+              <p class="review-text">"Paid 40% and got our keys the same week. No bank paperwork and zero interest made the decision super easy."</p>
+            </div>
+            <div class="review-card">
+              <div class="review-top">
+                <div class="avatar">PK</div>
+                <div>
+                  <div class="reviewer-name">Priya K.</div>
+                  <div class="reviewer-meta">1 BR End-User</div>
+                </div>
+              </div>
+              <p class="review-text">"My monthly installment is almost the same as my old rent, except now I own a brand new ready apartment in Dubai."</p>
+            </div>
+            <div class="review-card">
+              <div class="review-top">
+                <div class="avatar">MS</div>
+                <div>
+                  <div class="reviewer-name">Mohammad S.</div>
+                  <div class="reviewer-meta">3 BR Investor</div>
+                </div>
+              </div>
+              <p class="review-text">"Spacious balconies and very smooth handover directly with the developer. Great family community and easy access."</p>
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="review-card">
+              <div class="review-top">
+                <div class="avatar">AR</div>
+                <div>
+                  <div class="reviewer-name">Ahmed R.</div>
+                  <div class="reviewer-meta">2 BR Buyer • Dubai</div>
+                </div>
+              </div>
+              <p class="review-text">"Paid 40% and got our keys the same week. No bank paperwork and zero interest made the decision super easy."</p>
+            </div>
+            <div class="review-card">
+              <div class="review-top">
+                <div class="avatar">PK</div>
+                <div>
+                  <div class="reviewer-name">Priya K.</div>
+                  <div class="reviewer-meta">1 BR End-User</div>
+                </div>
+              </div>
+              <p class="review-text">"My monthly installment is almost the same as my old rent, except now I own a brand new ready apartment in Dubai."</p>
+            </div>
+            <div class="review-card">
+              <div class="review-top">
+                <div class="avatar">MS</div>
+                <div>
+                  <div class="reviewer-name">Mohammad S.</div>
+                  <div class="reviewer-meta">3 BR Investor</div>
+                </div>
+              </div>
+              <p class="review-text">"Spacious balconies and very smooth handover directly with the developer. Great family community and easy access."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        Dubai Residences • Ready-to-Move Apartments.<br />
+        Prices and availability are subject to change without prior notice.
+      </footer>
+    </main>
+
+    <!-- STICKY BOTTOM ACTION BAR -->
+    <div class="sticky-bar">
+      <a href="#" id="stickyWaBtn" class="btn-sticky-wa" target="_blank" rel="noopener">
+        💬 WhatsApp Now
+      </a>
+      <button type="button" class="btn-sticky-form" onclick="document.getElementById('lead-form-section').scrollIntoView({behavior:'smooth'});">
+        Get Price List
+      </button>
+    </div>
+
+    <!-- WHATSAPP REDIRECT MODAL -->
+    <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-check">✓</div>
+        <h3 id="modalTitle">Your WhatsApp request is ready</h3>
+        <p>Open WhatsApp and tap Send to request the floor plans, price list and payment breakdown from VOE Properties.</p>
+        <a href="#" id="modalWaLink" class="btn-modal-wa" target="_blank" rel="noopener">
+          Continue to WhatsApp
+        </a>
+        <button type="button" class="btn-modal-close" id="closeModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // VOE contact details
+    // =========================================================================
+    const CONFIG = {
+      WHATSAPP_NUMBER: "971585673050",
+      PROJECT_NAME: "Ready-to-Move Apartments in Dubai (10-Year 0% Interest Plan)"
+    };
+
+    // Info tooltip toggle
+    const infoBtn = document.getElementById("infoBtn");
+    const infoTooltip = document.getElementById("infoTooltip");
+    infoBtn.addEventListener("click", () => infoTooltip.classList.toggle("show"));
+
+    // Unit selector pills
+    const unitPills = document.querySelectorAll(".unit-pill");
+    const unitInput = document.getElementById("unitInput");
+    unitPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        unitPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        unitInput.value = pill.dataset.unit;
+      });
+    });
+
+    // 10-Year Calculator
+    const priceSlider = document.getElementById("priceSlider");
+    const calcTabs = document.querySelectorAll(".calc-tab");
+    const calcPriceDisplay = document.getElementById("calcPriceDisplay");
+    const calcDown = document.getElementById("calcDown");
+    const calcBalance = document.getElementById("calcBalance");
+    const calcMonthly = document.getElementById("calcMonthly");
+
+    function formatAED(num) {
+      return "AED " + Math.round(num).toLocaleString("en-US");
+    }
+
+    function updateCalculator(price) {
+      const down = price * 0.40;
+      const balance = price * 0.60;
+      const monthly = balance / 120;
+      calcPriceDisplay.textContent = formatAED(price);
+      calcDown.textContent = formatAED(down);
+      calcBalance.textContent = formatAED(balance);
+      calcMonthly.textContent = formatAED(monthly) + " / mo";
+    }
+
+    priceSlider.addEventListener("input", (e) => {
+      updateCalculator(Number(e.target.value));
+    });
+
+    calcTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        calcTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const p = Number(tab.dataset.price);
+        priceSlider.value = p;
+        updateCalculator(p);
+      });
+    });
+
+    // Sticky WhatsApp Link
+    function buildWaUrl(customText) {
+      const msg = customText || `Hi, I am interested in ${CONFIG.PROJECT_NAME} (AED 480K Down / 60% in 10 Years 0% Interest). Please share floor plans & price list.`;
+      return `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+    document.getElementById("stickyWaBtn").href = buildWaUrl();
+
+    // Prepare the enquiry for the visitor to send in WhatsApp.
+    const leadForm = document.getElementById("leadForm");
+    const successModal = document.getElementById("successModal");
+    const modalWaLink = document.getElementById("modalWaLink");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    leadForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const unit = unitInput.value;
+
+      if (!fullName || !phone) {
+        alert("Please enter your full name and phone number.");
+        return;
+      }
+
+      const waMsg = `Hi, my name is ${fullName}. I'm interested in a ${unit} (${CONFIG.PROJECT_NAME}). Phone: +971 ${phone}${email ? ", Email: " + email : ""}. Please share floor plans & availability.`;
+      modalWaLink.href = buildWaUrl(waMsg);
+
+      successModal.classList.add("open");
+    });
+
+    closeModalBtn.addEventListener("click", () => successModal.classList.remove("open"));
+    successModal.addEventListener("click", (e) => {
+      if (e.target === successModal) successModal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
