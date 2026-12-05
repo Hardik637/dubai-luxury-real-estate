@@ -26,4 +26,5 @@ footer{background:#f8f7f2}
 .hero-copy h1{font-size:clamp(42px,4.3vw,60px)}
 .hero-copy .project-lockup{margin:18px 0}
 @media(max-width:650px){.shade{background:none}.hero-copy{margin:24px 5% 64px;padding:25px 22px;max-width:none;background:rgba(250,249,242,.88)}.hero-copy h1{font-size:42px}.hero-copy .eyebrow{font-size:9px}.hero-copy .project-lockup{gap:14px}.hero-copy .project{font-size:16px;letter-spacing:2px}.hero-copy .aldar-logo{width:52px;height:52px}}
+@media(max-width:950px){.hero{min-height:0;background:#faf9f2;display:flex;flex-direction:column}.hero>img{position:relative;height:360px;object-position:center;order:0}.hero .shade{display:none}.hero-copy{order:1;margin:0;padding:32px 6% 40px;max-width:none;width:100%;border:0;border-radius:0;background:#faf9f2}.hero-caption{top:325px;bottom:auto;font-size:8px}.hero-copy h1{font-size:46px}}@media(max-width:650px){.hero>img{height:280px}.hero-caption{top:248px}.hero-copy{padding:28px 6% 36px}.hero-copy h1{font-size:40px}}
 
