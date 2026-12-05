@@ -20,4 +20,10 @@ h1 em{color:#566d4b}
 .home-image>span{background:#f4f5eeeF;color:var(--ink)}
 footer{background:#f8f7f2}
 @media(max-width:650px){.shade{background:linear-gradient(90deg,rgba(250,249,242,.72),rgba(250,249,242,.48) 55%,rgba(250,249,242,.12))}}
+/* Clear imagery with a local reading surface */
+.shade{background:linear-gradient(90deg,rgba(250,249,242,.12),transparent 45%)}
+.hero-copy{margin:34px 0 34px 4%;padding:30px 32px;max-width:670px;background:rgba(250,249,242,.90);border:1px solid rgba(255,255,255,.65);border-radius:6px}
+.hero-copy h1{font-size:clamp(42px,4.3vw,60px)}
+.hero-copy .project-lockup{margin:18px 0}
+@media(max-width:650px){.shade{background:none}.hero-copy{margin:24px 5% 64px;padding:25px 22px;max-width:none;background:rgba(250,249,242,.88)}.hero-copy h1{font-size:42px}.hero-copy .eyebrow{font-size:9px}.hero-copy .project-lockup{gap:14px}.hero-copy .project{font-size:16px;letter-spacing:2px}.hero-copy .aldar-logo{width:52px;height:52px}}
 
