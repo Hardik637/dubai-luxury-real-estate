@@ -1636,3 +1636,34 @@ dialog.lightbox-box::backdrop {
     transition: none !important;
   }
 }
+
+/* Editorial footer */
+.premium-footer{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 0%,#25444a 0%,transparent 52%),#081b20;padding:80px 0 28px;color:#e8eeeb}
+.footer-invitation{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-bottom:60px;border-bottom:1px solid #ffffff25;margin-bottom:52px}
+.footer-kicker{display:block;color:#d4ba81;font-size:12px;letter-spacing:.2em;margin-bottom:22px}
+.footer-invitation h2{font-family:Manrope,sans-serif;font-size:clamp(32px,4.2vw,58px);font-weight:400;line-height:1.15;letter-spacing:-.045em;color:#f4f6ef;margin:0}
+.footer-invitation h2 em{font-family:Georgia,serif;font-weight:400;color:#dcc696}
+.footer-invitation-action{min-width:245px;max-width:320px}
+.footer-enquire{display:flex;justify-content:space-between;align-items:center;gap:35px;background:#dfc998;color:#10282d;padding:20px 24px;font-size:15px;font-weight:600;transition:background .2s}
+.footer-enquire:hover{background:#f0ddb4}.footer-enquire span{font-size:25px;font-weight:400;line-height:1}
+.footer-invitation-action>span{display:block;font-size:12px;color:#b6c7c6;margin-top:14px}
+.premium-footer .footer-grid{grid-template-columns:1.25fr 1fr 1.1fr;gap:50px;border-bottom:0;padding-bottom:42px}
+.premium-footer .footer-logo{width:150px;height:64px;object-fit:contain;background:transparent;border-radius:0;padding:0;filter:brightness(0) invert(1);margin-bottom:22px}
+.footer-brand-block p{font-size:21px;color:#e4ebe6;line-height:1.5;margin:0 0 21px;font-weight:400}
+.footer-brand-caption{font-size:10px;letter-spacing:.2em;color:#91aaa9}
+.premium-footer h4{font-size:11px;letter-spacing:.14em;margin:8px 0 22px;color:#cdb582;font-weight:500}
+.footer-address p{font-size:15px;line-height:1.95;color:#c1d0cb;margin-bottom:14px}
+.footer-registration{font-size:12px;color:#9ab2ae}
+.premium-footer .footer-phone{font-family:Manrope,sans-serif;font-size:36px;line-height:1.2;letter-spacing:-1px;color:#f4f6ef;margin-bottom:8px}
+.footer-call-note{display:block;font-size:12px;color:#9ab2ae;margin-bottom:24px}
+.premium-footer .footer-email{display:inline-block;font-size:15px;border-bottom:1px solid #ffffff35;padding-bottom:6px}
+.footer-signature{display:flex;align-items:center;gap:20px;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20;padding:35px 0;color:#d7c396}
+.footer-signature>span{font-family:Manrope,sans-serif;font-size:90px;font-weight:400;letter-spacing:-7px;line-height:1}
+.footer-signature>div{font-size:16px;letter-spacing:.2em;line-height:1.65;border-left:1px solid #c9b48365;padding-left:23px}
+.footer-signature i{margin-left:auto;font-family:Georgia,serif;font-size:25px;color:#bccdc5}
+.premium-footer .footer-disclaimer{font-size:12px;line-height:1.8;color:#9cb1ae;max-width:1120px;margin:25px 0}
+.premium-footer .footer-bottom{padding-top:20px;border-top:1px solid #ffffff16;color:#aec1bc;gap:20px;font-size:12px}
+.premium-footer .footer-bottom button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){.footer-invitation{align-items:flex-start;flex-direction:column;gap:30px}.footer-invitation-action{max-width:none;width:100%}.premium-footer .footer-grid{grid-template-columns:1fr 1fr;gap:35px}.footer-brand-block{grid-column:1/-1}.footer-signature i{font-size:20px}}
+@media(max-width:540px){.premium-footer{padding:52px 0 112px}.footer-invitation{padding-bottom:36px;margin-bottom:35px}.footer-kicker{font-size:10px;line-height:1.8;letter-spacing:.12em}.premium-footer .footer-grid{grid-template-columns:1fr;gap:28px;padding-bottom:30px}.footer-brand-block{grid-column:auto}.premium-footer h4{margin-bottom:14px}.footer-signature{flex-wrap:wrap;gap:17px;padding:27px 0}.footer-signature>span{font-size:72px}.footer-signature>div{font-size:13px}.footer-signature i{width:100%;margin:5px 0 0;font-size:23px}.premium-footer .footer-bottom{align-items:flex-start;gap:16px}.premium-footer .footer-bottom>span{width:100%}}
+
