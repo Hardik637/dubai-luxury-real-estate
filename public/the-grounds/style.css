@@ -49,4 +49,4 @@ header .voe-logo{filter:drop-shadow(0 1px 3px #0008)}
 .hero-copy{padding-top:143px}
 @media(max-width:950px){.hero-copy{padding-top:133px}}
 @media(max-width:650px){.hero-copy{padding-top:111px}.hero{min-height:776px}}
-
+.header-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}.header-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border:1px solid #ffffff90;border-radius:3px;background:#163b2de6;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}.header-whatsapp svg{width:22px;height:22px;flex-shrink:0}.header-whatsapp:hover{background:#146b43}header nav{gap:18px}@media(max-width:1150px){header nav{display:none}}@media(max-width:650px){header{padding:0 5%;gap:10px}.brand .voe-logo{width:112px}.header-actions{gap:7px}.header-whatsapp{padding:10px;width:42px;height:42px}.header-whatsapp span{display:none}header .btn{max-width:125px;padding:10px;font-size:10px;line-height:1.4}}
