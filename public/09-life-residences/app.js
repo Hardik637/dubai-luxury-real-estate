@@ -447,9 +447,13 @@
  const marker=document.createComment('enquiry form position');form.before(marker);
  let trigger=null;
  document.addEventListener('click',e=>{
-  const button=e.target.closest('a[href="#enquire"],[data-open-enquiry],#calc-cta');
+  const button=e.target.closest('a[href="#enquire"],[data-open-enquiry],#calc-cta,#unit-cta');
   if(!button)return;
   e.preventDefault();e.stopImmediatePropagation();trigger=button;
+  if(modal.open)return;
+  if(button.id==='calc-cta'){const slider=document.getElementById('price-range');const budget=document.getElementById('budget-hidden');if(slider&&budget)budget.value=new Intl.NumberFormat('en-AE',{style:'currency',currency:'AED',maximumFractionDigits:0}).format(Number(slider.value));}
+  const menu=document.getElementById('mobile-drawer');if(menu)menu.classList.remove('open');
+  const toggle=document.getElementById('menu-toggle');if(toggle)toggle.setAttribute('aria-expanded','false');
   document.querySelectorAll('dialog[open]').forEach(d=>{if(d!==modal)d.close()});
   body.append(form);form.dataset.formSource='popup';modal.showModal();document.body.classList.add('enquiry-popup-open');
  },true);
