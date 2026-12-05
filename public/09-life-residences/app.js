@@ -356,7 +356,7 @@
           <h4>Thank you, ${escapeHtml(name)}!</h4>
           <p>Your <strong>${escapeHtml(residence)}</strong> enquiry has been logged for Deniz Properties. An advisor will reach out to <strong>${escapeHtml(fullPhone)}</strong> shortly.</p>
           <div class="form-success-actions">
-            <a class="btn btn-dark btn-sm" href="tel:80033649">Call 800 33649 Now</a>
+            <a class="btn btn-dark btn-sm" href="https://wa.me/971585673050?text=Hi%2C%20I%20am%20interested%20in%2009%20Life%20Residences.%20Please%20share%20prices%20and%20floor%20plans." target="_blank" rel="noopener">WhatsApp Us</a>
             <a class="btn btn-outline-dark btn-sm" href="${mailtoHref}">Send Copy via Email</a>
           </div>
         `;
@@ -439,4 +439,21 @@
   if (lightboxEnquireBtn && lightbox) {
     lightboxEnquireBtn.addEventListener('click', () => lightbox.close());
   }
+})();
+
+;(() => {
+ const modal=document.getElementById('enquiry-popup'), form=document.getElementById('bottom-lead-form'), body=document.getElementById('enquiry-popup-body');
+ if(!modal||!form||!body)return;
+ const marker=document.createComment('enquiry form position');form.before(marker);
+ let trigger=null;
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('a[href="#enquire"],[data-open-enquiry],#calc-cta');
+  if(!button)return;
+  e.preventDefault();e.stopImmediatePropagation();trigger=button;
+  document.querySelectorAll('dialog[open]').forEach(d=>{if(d!==modal)d.close()});
+  body.append(form);form.dataset.formSource='popup';modal.showModal();document.body.classList.add('enquiry-popup-open');
+ },true);
+ document.getElementById('close-enquiry-popup').addEventListener('click',()=>modal.close());
+ modal.addEventListener('close',()=>{marker.after(form);form.dataset.formSource='bottom';document.body.classList.remove('enquiry-popup-open');if(trigger)trigger.focus()});
+ modal.addEventListener('click',e=>{if(e.target!==modal)return;const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()});
 })();
