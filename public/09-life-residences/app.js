@@ -1,7 +1,6 @@
 (() => {
-  // Optional CRM / Webhook endpoint for production deployment (e.g. Zapier, Make, HubSpot, Formspree)
-  // Leave empty to run in instant confirmation + optional direct email mode.
-  const FORM_ENDPOINT = '';
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzaY0q16rUDiazX4ZQgyicdU015JJ9iGXQ5MHuCQ0tRD8QLmegjKSB7Ah-_yvDXWpIFHQ/exec';
+  const units = {'1 bedroom': '1 BR', '2 bedrooms': '2 BR', '3 bedrooms': '3 BR', Studio: 'Studio', 'Not sure yet': 'Not sure yet'};
 
   // Capture Google Ads UTM & GCLID parameters for lead attribution
   const urlParams = new URLSearchParams(window.location.search);
@@ -271,8 +270,10 @@
 
   updateCalculator(675000, 'Studio');
 
-  // Lead Form Submission Handler (Instant UX + Optional Webhook + Mailto Fallback)
+  // Keep the same enquiry ID when retrying a submission after a lost response.
   document.querySelectorAll('.lead-form').forEach(form => {
+    let lastPayload = '';
+    let enquiryId;
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const fd = new FormData(form);
@@ -280,7 +281,13 @@
       const email = (fd.get('email') || '').toString().trim();
       const countryCode = (fd.get('countryCode') || '').toString().trim();
       const rawPhone = (fd.get('phone') || '').toString().trim();
-      const fullPhone = countryCode ? `${countryCode} ${rawPhone}` : rawPhone;
+      const digits = rawPhone.replace(/[\s()-]/g, '');
+      const fullPhone = countryCode && countryCode !== '+' ? countryCode + digits.replace(/^0/, '') :
+        (digits.startsWith('+') ? digits : (digits.startsWith('00') ? '+' + digits.slice(2) : (countryCode === '+' ? '+' + digits : digits)));
+      if (!/^\+[1-9]\d{7,14}$/.test(fullPhone) || name.length < 2) {
+        showToast('Enter your full name and phone number with country code, for example +971501234567.');
+        return;
+      }
       const residence = (fd.get('residence') || 'Not sure yet').toString();
       const purpose = (fd.get('purpose') || 'Buy a home').toString();
       const estimatedBudget = (fd.get('estimatedBudget') || '').toString();
@@ -293,39 +300,34 @@
         submitBtn.textContent = 'Preparing your dossier...';
       }
 
-      const payload = {
-        project: '09 Life Residences',
-        name,
-        email,
-        phone: fullPhone,
-        residence,
-        purpose,
-        estimatedBudget,
-        source,
-        submittedAt: new Date().toISOString(),
-        ...trackingData
-      };
-
-      // Optional live webhook POST when configured in production
-      if (FORM_ENDPOINT) {
-        try {
-          await fetch(FORM_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } catch (_err) {
-          // Gracefully continue to confirmation + direct fallback
-        }
+      const payload = {channel: 'life09-website', name, email, phone: fullPhone, unit: units[residence] || 'Not sure yet'};
+      const fingerprint = JSON.stringify(payload);
+      if (fingerprint !== lastPayload) {
+        enquiryId = crypto.randomUUID();
+        lastPayload = fingerprint;
       }
-
-      // Save lead locally (sandbox-safe try/catch)
+      const success = form.querySelector('.form-success');
+      if (success) success.classList.remove('visible');
       try {
-        localStorage.setItem('deniz_09life_last_lead', JSON.stringify(payload));
-      } catch (_err) {
-        // Ignore storage errors in restricted contexts
+        const challenge = await fetch(FORM_ENDPOINT, {cache: 'no-store', credentials: 'omit'});
+        if (!challenge.ok) throw new Error('Enquiry service unavailable');
+        const {nonce} = await challenge.json();
+        if (!nonce) throw new Error('Enquiry service unavailable');
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST', credentials: 'omit',
+          headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+          body: JSON.stringify({...payload, id: enquiryId, nonce})
+        });
+        if (!response.ok || (await response.json()).saved !== true) throw new Error('Enquiry not confirmed');
+      } catch {
+        const message = 'We could not confirm your enquiry. Please try again or contact us on WhatsApp.';
+        if (success) { success.textContent = message; success.classList.add('visible'); }
+        showToast(message);
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalBtnText; }
+        return;
       }
 
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead', {content_name: '09 Life Residences'}, {eventID: enquiryId});
       trackEvent('generate_lead', {
         form_source: source,
         residence_type: residence,
@@ -354,7 +356,7 @@
       if (successBox) {
         successBox.innerHTML = `
           <h4>Thank you, ${escapeHtml(name)}!</h4>
-          <p>Your <strong>${escapeHtml(residence)}</strong> enquiry has been logged for Deniz Properties. An advisor will reach out to <strong>${escapeHtml(fullPhone)}</strong> shortly.</p>
+          <p>Your <strong>${escapeHtml(residence)}</strong> enquiry has been received by Vision of Excellence Properties. An advisor will reach out to <strong>${escapeHtml(fullPhone)}</strong> shortly.</p>
           <div class="form-success-actions">
             <a class="btn btn-dark btn-sm" href="https://wa.me/971585673050?text=Hi%2C%20I%20am%20interested%20in%2009%20Life%20Residences.%20Please%20share%20prices%20and%20floor%20plans." target="_blank" rel="noopener">WhatsApp Us</a>
             <a class="btn btn-outline-dark btn-sm" href="${mailtoHref}">Send Copy via Email</a>
@@ -371,7 +373,7 @@
         }, 4000);
       }
 
-      showToast('Enquiry received! Our Deniz advisor will contact you shortly.');
+      showToast('Enquiry received! A property advisor will contact you shortly.');
     });
   });
 
