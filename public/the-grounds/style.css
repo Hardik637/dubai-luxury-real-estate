@@ -4,7 +4,7 @@
 .brand .voe-logo{display:block;width:190px;height:auto;object-fit:contain}.project-lockup{display:flex;align-items:center;gap:28px;margin:24px 0}.project-lockup .project{margin:0}.hero .aldar-logo{position:static;width:74px;height:74px;object-fit:contain;flex-shrink:0}.footer-main .voe-logo{width:220px;max-width:100%}@media(max-width:650px){.brand .voe-logo{width:140px}header{gap:14px}.project-lockup{gap:20px}.hero .aldar-logo{width:60px;height:60px}.project-lockup .project{font-size:18px;letter-spacing:3px}.footer-main .voe-logo{width:220px}}
 /* Soft daylight palette */
 .hero{color:var(--ink)}
-.shade{background:linear-gradient(90deg,rgba(250,249,242,.97) 0%,rgba(250,249,242,.88) 36%,rgba(250,249,242,.30) 70%,rgba(250,249,242,.05) 100%)}
+.shade{background:linear-gradient(90deg,rgba(250,249,242,.74) 0%,rgba(250,249,242,.48) 30%,rgba(250,249,242,.08) 58%,transparent 80%)}
 h1 em{color:#566d4b}
 .hero-copy>p:not(.eyebrow),.hero-note{color:#405649}
 .hero-copy>.eyebrow{color:#52664f}
@@ -19,5 +19,5 @@ h1 em{color:#566d4b}
 .closing{background:#eaf0e1;color:var(--ink)}
 .home-image>span{background:#f4f5eeeF;color:var(--ink)}
 footer{background:#f8f7f2}
-@media(max-width:650px){.shade{background:linear-gradient(90deg,rgba(250,249,242,.97),rgba(250,249,242,.80) 65%,rgba(250,249,242,.48))}}
+@media(max-width:650px){.shade{background:linear-gradient(90deg,rgba(250,249,242,.72),rgba(250,249,242,.48) 55%,rgba(250,249,242,.12))}}
 
