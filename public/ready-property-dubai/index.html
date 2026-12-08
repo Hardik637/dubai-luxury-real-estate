@@ -830,6 +830,7 @@
       padding: 6px 12px;
     }
   </style>
+<script defer src="/voe-meta-pixel.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -1238,6 +1239,7 @@
           unit + " apartment at Liwan Garden Living. Please share the price list and availability.");
         successModal.classList.add("open");
         closeModalBtn.focus();
+        if (!leadForm.elements.company.value) window.voeWebsitePixel?.savedLead(submissionId);
       } catch (error) {
         status.textContent = "We couldn’t confirm your enquiry. Please try again or contact us on WhatsApp.";
       } finally {

@@ -327,7 +327,7 @@
         return;
       }
 
-      if (typeof window.fbq === 'function') window.fbq('track', 'Lead', {content_name: '09 Life Residences'}, {eventID: enquiryId});
+      window.voeWebsitePixel?.savedLead(enquiryId);
       trackEvent('generate_lead', {
         form_source: source,
         residence_type: residence,
