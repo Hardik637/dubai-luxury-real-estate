@@ -29,6 +29,9 @@
       try {
         window.fbq("trackSingle", pixelId, "Lead", {}, { eventID: id });
         sentLeadIds.add(id);
+        if (/^\/ready-property-dubai\/?$/.test(window.location.pathname)) {
+          window.fbq("trackSingleCustom", pixelId, "ReadyPropertyLead", {}, { eventID: id });
+        }
       } catch {
         // A tracking failure must not interrupt a saved enquiry.
       }
